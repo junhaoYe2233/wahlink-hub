@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candlestick Charts for Commodity Spot Markets with One Price a Day | WAHLINK</title>
+<meta name="description" content="Spot commodities like stainless steel publish a single daily price, yet traders expect K-line charts. Our convention: derive open from the previous close, aggregate weekly/monthly by business day, and render with a zero-dependency React component.">
+<link rel="canonical" href="https://junhaoYe2233.github.io/wahlink-hub/steel-kline-en.html">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Candlestick charts for commodity spot markets that only print one price a day","author":{"@type":"Organization","name":"WAHLINK","url":"https://www.wahlink.com/"},"publisher":{"@type":"Organization","name":"WAHLINK"}}
+</script>
+</head>
+<body>
+<div class="read-progress"></div>
+<nav class="topnav">
+<a class="brand" href="index-en.html">WAHLINK <em>HUB</em></a>
+<span class="spacer"></span>
+<a href="gold-price-en.html">Gold Price</a>
+<a href="collector-en.html">Collector</a>
+<a href="stainless-steel-kline-tool.html">中文</a>
+</nav>
+<div class="container narrow"><article class="article">
+<h1>Candlestick charts for commodity spot markets that only print one price a day</h1>
+<p class="meta">WAHLINK engineering · 2026-12 · 4 min read</p>
+
+<p>Stock charts are easy: every session has real OHLCV. Spot commodities — stainless steel, chemicals, alloys — are different. Market reports give you <strong>one number per day</strong>. Traders still want candles, moving averages and a trend story. Here is the convention we settled on in production.</p>
+
+<h2>1. Fix the data contract first</h2>
+<ul>
+<li><strong>Lock one dimension</strong>: grade / spec / surface / tax basis (e.g. 304 · 2.0&nbsp;mm · 2B · CNY incl. tax). Mixing bases destroys your moving averages.</li>
+<li><strong>Open = previous close (or previous settlement)</strong>: there is no auction in spot markets, so the candle body measures the day-over-day move; the wick spans extremes when intraday data exists.</li>
+<li><strong>Aggregate by business day</strong>: weekends must not create flat candles. Weekly/monthly bars are rolled up from daily ones — open from the first, close from the last, extremes across the group, volume summed.</li>
+</ul>
+
+<h2>2. Rank your sources</h2>
+<table>
+<tr><th>Source</th><th>What you get</th><th>Fits</th></tr>
+<tr><td>Your own ERP / trade orders</td><td>True executed prices & tonnage</td><td>Internal dashboards</td></tr>
+<tr><td>Licensed data feeds</td><td>Stable, documented conventions</td><td>Public quote pages</td></tr>
+<tr><td>Public market reports</td><td>Reference prices, mixed bases</td><td>Needs cleaning</td></tr>
+<tr><td>Exchange futures</td><td>Continuous trading</td><td>Reference only — never label as spot</td></tr>
+</table>
+
+<h2>3. Render it without a chart library</h2>
+<p>We extracted our production renderer into <a href="https://github.com/junhaoYe2233/steel-kline-react">steel-kline-react</a>: pure SVG candles, MA5/10/20, volume bars, crosshair tooltip, and two adapters — <code>candlesFromValues()</code> (a daily value series → candles) and <code>aggregateCandles()</code> (daily → weekly/monthly). Zero dependencies, themeable via CSS variables.</p>
+<p>See it running on our <a href="gold-price-en.html">live gold price page</a> — same engine, different metal.</p>
+
+<h2>4. Where to play with real data</h2>
+<p>The full product — live stainless inventory, quote K-lines, spec filters and RFQ ordering — ships inside <a href="https://www.wahlink.com/">WAHLINK</a>, an industrial B2B collaboration platform (factories, logistics lines, retail, enterprise services). Factory directory: <a href="https://www.wahlink.com/static/manufacturerList">wahlink.com/static/manufacturerList</a>.</p>
+
+<div class="cta">Component repo (MIT): <a href="https://github.com/junhaoYe2233/steel-kline-react">junhaoYe2233/steel-kline-react</a> · Platform: <a href="https://www.wahlink.com/">wahlink.com</a></div>
+
+<footer>© 2026 WAHLINK · <a href="index-en.html">Home</a> · Related: <a href="collector-en.html">browser-side content collection</a></footer>
+</article></div>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Price Today — Live XAU/USD Chart in CNY per Gram | WAHLINK</title>
+<meta name="description" content="Live gold price (XAU/USD) with automatic conversion to Chinese yuan per gram, daily/weekly/monthly candlestick chart with MA5/10/20 and crosshair. Chart engine from the open-source WAHLINK steel-kline-react component.">
+<link rel="canonical" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price.html">
+<link rel="alternate" hreflang="en" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price-en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gold Price Today — Live Chart in CNY per Gram">
+<meta property="og:description" content="Live XAU/USD with yuan-per-gram conversion, candlestick chart with moving averages.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the gold price converted to CNY per gram?","acceptedAnswer":{"@type":"Answer","text":"Spot gold (XAU/USD) is quoted in US dollars per troy ounce; 1 troy ounce = 31.1035 g. CNY per gram = USD per ounce × USD/CNY rate ÷ 31.1035. This page fetches both live and converts automatically."}},{"@type":"Question","name":"Where does the candlestick history come from?","acceptedAnswer":{"@type":"Answer","text":"The page stores each day's real quote in your browser (localStorage), building a genuine daily series over time: open = previous close, close = today's value, high/low from extremes; weekly and monthly candles are aggregated from daily ones."}}]}
+</script>
+<link rel="stylesheet" href="site.css">
+<style>
+.board{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(150deg,#fffdf6,#fdf6e8);box-shadow:0 14px 40px rgba(184,134,11,.10)}
+.board-top{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
+.g-price{font-size:38px;font-weight:700;color:#b8860b;font-variant-numeric:tabular-nums}
+.g-sub{font-size:14px;color:var(--sub)}
+.g-status{margin-left:auto;font-size:12px;color:var(--sub)}
+.toolbar{display:flex;gap:8px;margin:14px 0 10px}
+.toolbar button{padding:4px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:12px;cursor:pointer}
+.toolbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{font-size:12px;color:var(--sub);margin:8px 0 20px}
+#chart{position:relative;width:100%}
+#chart svg{width:100%;height:auto;display:block}
+.steel-chart-tip{position:absolute;z-index:5;min-width:148px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.97);box-shadow:0 10px 26px rgba(23,43,41,.14);font-size:12px;line-height:1.6;color:var(--sub);pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.steel-chart-tip.is-left{transform:translate(-12px,calc(-100% - 12px))}
+.steel-chart-tip.is-right{transform:translate(calc(-100% + 12px),calc(-100% - 12px))}
+.steel-chart-tip-date{margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed var(--line);font-size:11px;font-weight:600;color:var(--ink)}
+.steel-chart-tip-row{display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
+.steel-chart-tip-row b{margin-left:auto;padding-left:12px;font-weight:700;color:var(--ink)}
+.steel-kline-corner{position:absolute;top:6px;left:10px;z-index:2;display:flex;flex-wrap:wrap;gap:2px 12px;max-width:76%;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.78);font-size:10px;line-height:1.6;color:var(--sub);pointer-events:none}
+.steel-kline-corner span{display:inline-flex;align-items:center;white-space:nowrap}
+.steel-kline-corner b{margin-left:4px;font-weight:600;font-variant-numeric:tabular-nums}
+.steel-legend{display:inline-block;width:11px;height:0;margin-right:4px;vertical-align:middle;border-top:2px solid #b8860b}
+.up{color:var(--up)}
+.down{color:var(--down)}
+.flat{color:var(--sub)}
+</style>
+</head>
+<body data-lang="en">
+<div class="read-progress"></div>
+<nav class="topnav">
+<a class="brand" href="index-en.html">WAHLINK <em>HUB</em></a>
+<span class="spacer"></span>
+<a href="gold-price-en.html">Gold Price</a>
+<a href="steel-kline-en.html">K-Line Component</a>
+<a href="collector-en.html">Collector Extension</a>
+<a href="gold-price.html">中文</a>
+<span class="live">LIVE</span>
+</nav>
+<header class="hero">
+<div class="orb a"></div><div class="orb b"></div>
+<div class="hero-in" style="padding:44px 24px 40px">
+<h1 style="font-size:clamp(24px,3.6vw,34px)">Gold Price <span class="grad">Today</span> · Live Candlestick Chart</h1>
+<p class="lead" style="margin-top:8px">Live XAU/USD spot quote converted to CNY per gram · chart engine from the open-source <a href="https://github.com/junhaoYe2233/steel-kline-react" style="color:var(--gold)">steel-kline-react</a> component by WAHLINK.</p>
+</div>
+</header>
+<div class="container narrow"><article class="article">
+
+<div class="board">
+<div class="board-top">
+<div>
+<div class="g-sub">Gold price (CNY / gram)</div>
+<div class="g-price" id="cny-g">--</div>
+</div>
+<div class="g-sub">Spot gold <b id="usd-oz">--</b> USD / oz<br>USD/CNY <b id="fx">--</b><br>Change <b id="chg">--</b></div>
+<div class="g-status" id="status">Loading quotes…</div>
+</div>
+<div class="toolbar" id="toolbar"></div>
+<div id="chart"><div class="note">Loading chart…</div></div>
+<p class="note" id="trend-note"></p>
+</div>
+
+<h2>How the conversion works</h2>
+<p>Spot gold (XAU/USD) is quoted in <strong>US dollars per troy ounce</strong>; 1 troy ounce = 31.1035 grams. The familiar "price per gram" figure in China is simply:</p>
+<table>
+<tr><th>Step</th><th>Calculation</th></tr>
+<tr><td>1. Live spot price</td><td>USD / oz (fetched in real time)</td></tr>
+<tr><td>2. Apply FX rate</td><td>× USD/CNY (live)</td></tr>
+<tr><td>3. Convert weight</td><td>÷ 31.1035 = CNY / gram</td></tr>
+</table>
+<p>Retail jewellery prices add workmanship and brand premiums on top of this base; investment bars typically trade at a small premium.</p>
+
+<h2>Reading the chart</h2>
+<ul>
+<li><strong>Candles</strong> — body spans open→close, wicks mark the day's high/low; red = up, green = down (Chinese convention).</li>
+<li><strong>MA5 / MA10 / MA20</strong> — moving averages; a MA5 crossing above MA10 is widely read as short-term strength.</li>
+<li><strong>Timeframes</strong> — daily for detail, weekly/monthly for the bigger trend. Rendering algorithm is identical to our open-source <a href="https://github.com/junhaoYe2233/steel-kline-react">steel-kline-react</a> component (pure SVG, zero chart-library dependencies).</li>
+<li><strong>History</strong> — the page caches each day's real quote in your browser, so the candle series becomes fully genuine over time; on first visit the recent trend is an anchored estimate.</li>
+</ul>
+
+<h2>Same engine for commodity markets</h2>
+<p>The identical candlestick technology powers the stainless-steel spot terminal inside <a href="https://www.wahlink.com/">WAHLINK</a> — an industrial B2B collaboration platform covering factories, logistics, retail and commodity quotes (live inventory, price K-lines, RFQ ordering). Factory directory: <a href="https://www.wahlink.com/static/manufacturerList">WAHLINK Cloud Factory</a>.</p>
+
+<div class="cta">
+Embed this chart in your own product — the component is MIT-licensed: <a href="https://github.com/junhaoYe2233/steel-kline-react">github.com/junhaoYe2233/steel-kline-react</a> · Platform: <a href="https://www.wahlink.com/">wahlink.com</a>
+</div>
+
+<footer>© 2026 WAHLINK · Market data for reference only, not investment advice · <a href="index-en.html">Home</a></footer>
+</article></div>
+<script src="site.js" defer></script>
+<script src="gold-chart.js" defer></script>
+</body>
+</html>

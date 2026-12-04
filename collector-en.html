@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scraping JS-Rendered Pages? A Browser-Side Extension Approach | WAHLINK</title>
+<meta name="description" content="Server-side scraping hits three walls: client rendering, anti-bot systems and compliance. WAHLINK Collector is an open-source Manifest V3 extension that fetches fully rendered pages through a user-visible tab in the user's own browser — no proxy.">
+<link rel="canonical" href="https://junhaoYe2233.github.io/wahlink-hub/collector-en.html">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Can't scrape JavaScript-rendered pages? A browser-side answer","author":{"@type":"Organization","name":"WAHLINK","url":"https://www.wahlink.com/"},"publisher":{"@type":"Organization","name":"WAHLINK"}}
+</script>
+</head>
+<body>
+<div class="read-progress"></div>
+<nav class="topnav">
+<a class="brand" href="index-en.html">WAHLINK <em>HUB</em></a>
+<span class="spacer"></span>
+<a href="gold-price-en.html">Gold Price</a>
+<a href="steel-kline-en.html">K-Line</a>
+<a href="web-content-collector-extension.html">中文</a>
+</nav>
+<div class="container narrow"><article class="article">
+<h1>Can't scrape JavaScript-rendered pages? A browser-side answer</h1>
+<p class="meta">WAHLINK engineering · 2026-12 · 4 min read</p>
+
+<h2>The three walls of server-side scraping</h2>
+<ol>
+<li><strong>Rendering</strong> — the target is a React/Vue SPA; <code>curl</code> returns an empty div and the content only exists after hydration.</li>
+<li><strong>Anti-bot</strong> — headless fingerprints, IP rate limits, CAPTCHAs: an endless arms race.</li>
+<li><strong>Trust & compliance</strong> — third-party "scraping APIs" route your traffic (and often your credentials) through someone else's servers.</li>
+</ol>
+
+<h2>Flip the model: use the user's own browser</h2>
+<p><a href="https://github.com/junhaoYe2233/wahlink-collector-extension">Wahlink Collector</a> is an open-source Chrome/Edge extension (Manifest V3) that puts collection back on the client:</p>
+<ul>
+<li>A web page asks the extension to open a <strong>user-visible popup tab</strong> on the target URL — nothing runs silently in the background;</li>
+<li>Requests originate from <strong>the user's network</strong>, carrying their real fingerprint and session — no proxy in the middle;</li>
+<li>After render, an injected read-only script extracts text, title, links, images and meta;</li>
+<li>Links are normalized: 11 families of tracking parameters (<code>utm_*</code>, <code>spm</code>, <code>ref</code>…) stripped before dedup;</li>
+<li>Results post back to the calling page and the popup closes itself.</li>
+</ul>
+
+<h2>Calling it from your page</h2>
+<pre>chrome.runtime.sendMessage(EXT_ID, {
+    type: 'collect',
+    url: 'https://example.com/page',
+}, (result) =&gt; {
+    // { ok, title, text, links, images, ... }
+});</pre>
+<p>Only origins listed in <code>externally_connectable</code> can call it (the open-source build ships localhost + our own domain) — add yours when you fork.</p>
+
+<div class="cta">Install for development: load unpacked from the <a href="https://github.com/junhaoYe2233/wahlink-collector-extension">repo</a> at <code>chrome://extensions</code> → Developer mode. MIT licensed, auditable, no keys in the source.</div>
+
+<h2>Good fit / bad fit</h2>
+<ul>
+<li><strong>Good</strong>: price & info aggregation the user initiates, collecting pages the user already has access to, SEO self-audits (checking what crawlers see on your own SPA).</li>
+<li><strong>Bad</strong>: unattended bulk crawling (use a licensed API instead), anything violating a site's terms.</li>
+</ul>
+<p>Speaking of SPA self-audits: WAHLINK also built a full <a href="https://www.wahlink.com/static/manufacturerList">prerendering pipeline</a> so search engines crawl real content from our React platform — two sides of the same "rendered page" problem. The platform: <a href="https://www.wahlink.com/">wahlink.com</a>.</p>
+
+<footer>© 2026 WAHLINK · <a href="index-en.html">Home</a> · Related: <a href="steel-kline-en.html">commodity candlesticks</a></footer>
+</article></div>
+<script src="site.js" defer></script>
+</body>
+</html>
