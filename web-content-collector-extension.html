@@ -12,27 +12,23 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"JS渲染页面采集不到内容？一个浏览器端采集方案","author":{"@type":"Organization","name":"WAHLINK 华链云","url":"https://www.wahlink.com/"},"publisher":{"@type":"Organization","name":"WAHLINK"}}
 </script>
+<link rel="stylesheet" href="site.css">
 <style>
-:root{--ink:#172b29;--sub:#5b6f6c;--line:rgba(23,43,41,.12);--accent:#c8641f}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.85}
-.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
-h1{font-size:26px;margin-bottom:6px}
-.meta{color:var(--sub);font-size:13px;margin-bottom:28px}
-h2{font-size:19px;margin:30px 0 10px}
-p{margin:10px 0;font-size:15px}
-ul,ol{margin:10px 0 10px 22px;font-size:15px}
-li{margin:6px 0}
-a{color:var(--accent)}
-code{background:#f4f6f5;border-radius:4px;padding:1px 6px;font-size:13px}
-pre{background:#0f1f1d;color:#d8e6e3;border-radius:10px;padding:14px 16px;font-size:13px;overflow:auto;margin:14px 0}
-.box{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin:20px 0;background:#faf7f4;font-size:14px}
-nav{display:flex;gap:16px;font-size:13px;margin-bottom:24px}
-footer{margin-top:44px;padding-top:18px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
+.article code{background:#f4f6f5;border-radius:4px;padding:1px 6px;font-size:13px}
+.article pre{background:#0f1f1d;color:#d8e6e3;border-radius:10px;padding:14px 16px;font-size:13px;overflow:auto;margin:14px 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><a href="index.html">← 返回首页</a><a href="gold-price.html">实时金价</a><a href="stainless-steel-kline-tool.html">K线工具</a></nav>
+<div class="read-progress"></div>
+<nav class="topnav">
+<a class="brand" href="index.html">WAHLINK <em>HUB</em></a>
+<span class="spacer"></span>
+<a href="gold-price.html">实时金价</a>
+<a href="stainless-steel-kline-tool.html">K线工具</a>
+<a href="manufacturing-collaboration-platform.html">平台选型</a>
+<a href="collector-en.html">EN</a>
+</nav>
+<div class="container narrow"><article class="article">
 <h1>JS 渲染页面采集不到内容？一个浏览器端采集方案</h1>
 <p class="meta">WAHLINK 实践 · 2026-12 · 阅读约 4 分钟</p>
 
@@ -72,6 +68,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px dashed var(--line);font-s
 <p>顺带一提：华链云自身也做了完整的 <a href="https://www.wahlink.com/static/manufacturerList">SPA 预渲染收录方案</a>——让搜索引擎直接抓到企业微官网正文，与"读取渲染后内容"是同一问题的两面。平台见 <a href="https://www.wahlink.com/">华链云 WAHLINK</a>。</p>
 
 <footer>© 2026 WAHLINK（华链云）· <a href="index.html">本站首页</a> · 相关：<a href="manufacturing-collaboration-platform.html">产业协同平台怎么选</a></footer>
-</div>
+</article></div>
+<script src="site.js" defer></script>
 </body>
 </html>

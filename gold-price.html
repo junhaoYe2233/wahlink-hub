@@ -6,21 +6,16 @@
 <title>今日金价实时查询·黄金价格走势K线图（元/克）| WAHLINK</title>
 <meta name="description" content="实时黄金价格：国际金价（美元/盎司）与人民币金价（元/克）自动换算，日K/周K/月K走势、MA5/10/20 均线。图表由华链云开源 React K线组件 steel-kline-react 的同款算法原生实现。">
 <link rel="canonical" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price.html">
+<link rel="alternate" hreflang="en" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price-en.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="今日金价实时查询·黄金价格走势K线图">
 <meta property="og:description" content="国际金价与人民币元/克实时换算，K线走势含均线与十字光标。">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"今日金价怎么算成元/克？","acceptedAnswer":{"@type":"Answer","text":"国际金价以美元/盎司报价，1金衡盎司=31.1035克。元/克 = 美元/盎司 × 美元兑人民币汇率 ÷ 31.1035。本页面实时抓取国际金价与汇率自动换算。"}},{"@type":"Question","name":"黄金K线的开盘价收盘价从哪来？","acceptedAnswer":{"@type":"Answer","text":"本页面每天把真实国际金价存入浏览器本地缓存逐日累积成蜡烛序列：开=上一交易日值，收=当日值，高低取期间极值；周K月K由日K聚合。首次访问的近期走势为基于实时价的推算参考。"}}]}
 </script>
+<link rel="stylesheet" href="site.css">
 <style>
-:root{--ink:#172b29;--sub:#5b6f6c;--line:rgba(23,43,41,.12);--accent:#c8641f;--gold:#b8860b;--up:#d0342c;--down:#1f8a5f}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.85}
-.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
-h1{font-size:26px}
-.meta{color:var(--sub);font-size:13px;margin:4px 0 20px}
-nav{display:flex;gap:14px;font-size:13px;margin-bottom:20px;flex-wrap:wrap}
-a{color:var(--accent)}
-.board{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fffdf8}
+.board{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(150deg,#fffdf6,#fdf6e8);box-shadow:0 14px 40px rgba(184,134,11,.10)}
 .board-top{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
 .g-price{font-size:38px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .g-sub{font-size:14px;color:var(--sub)}
@@ -30,15 +25,6 @@ a{color:var(--accent)}
 .toolbar button{padding:4px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:12px;cursor:pointer}
 .toolbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .note{font-size:12px;color:var(--sub);margin:8px 0 26px}
-h2{font-size:19px;margin:30px 0 10px}
-p{margin:10px 0;font-size:15px}
-ul,ol{margin:10px 0 10px 22px;font-size:15px}
-li{margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-th{background:#f4f6f5}
-.cta{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin:22px 0;background:#faf7f4;font-size:14px}
-footer{margin-top:40px;padding-top:18px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
 /* 图表样式（与开源组件 steel-kline.css 同源） */
 #chart{position:relative;width:100%}
 #chart svg{width:100%;height:auto;display:block}
@@ -58,15 +44,25 @@ footer{margin-top:40px;padding-top:18px;border-top:1px dashed var(--line);font-s
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
+<div class="read-progress"></div>
+<nav class="topnav">
+<a class="brand" href="index.html">WAHLINK <em>HUB</em></a>
+<span class="spacer"></span>
 <a href="index.html">← 首页</a>
 <a href="stainless-steel-kline-tool.html">不锈钢K线</a>
 <a href="manufacturing-collaboration-platform.html">平台选型</a>
 <a href="web-content-collector-extension.html">采集方案</a>
+<a href="gold-price-en.html">EN</a>
+<span class="live">LIVE 行情</span>
 </nav>
-<h1>今日金价实时查询 · 黄金价格走势 K 线</h1>
-<p class="meta">数据源：国际现货金实时报价 + 实时汇率自动换算 · 图表算法来自华链云开源组件 <a href="https://github.com/junhaoYe2233/steel-kline-react">steel-kline-react</a></p>
+<header class="hero">
+<div class="orb a"></div><div class="orb b"></div>
+<div class="hero-in" style="padding:44px 24px 40px">
+<h1 style="font-size:clamp(24px,3.6vw,34px)">今日金价<span class="grad">实时查询</span> · 黄金走势 K 线</h1>
+<p class="lead" style="margin-top:8px">数据源：国际现货金实时报价 + 实时汇率自动换算 · 图表算法来自华链云开源组件 <a href="https://github.com/junhaoYe2233/steel-kline-react" style="color:var(--gold)">steel-kline-react</a></p>
+</div>
+</header>
+<div class="container narrow"><article class="article">
 
 <div class="board">
 <div class="board-top">
@@ -108,134 +104,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px dashed var(--line);font-s
 </div>
 
 <footer>© 2026 WAHLINK（华链云）· 行情仅供参考，不构成投资建议 · <a href="index.html">本站首页</a></footer>
-</div>
+</article></div>
+<script src="site.js" defer></script>
 
-<script>
-(function(){
-'use strict';
-var $=function(id){return document.getElementById(id)};
-var GRAM=31.1035, CACHE='wahlink-xau-daily';
-var MA_DEFS=[{w:5,label:'MA5',color:'#e8a33d'},{w:10,label:'MA10',color:'#4a7fd4'},{w:20,label:'MA20',color:'#9b59d0'}];
-var dayCandles=[], period='day';
-
-function isNum(v){return typeof v==='number'&&!isNaN(v)}
-function fmt(v,d){return isNum(v)?v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}):'--'}
-function fmtDate(v){return v?String(v).slice(0,10):''}
-function movingAvg(vals,size){return vals.map(function(_,i){if(i<size-1)return null;var s=0;for(var j=i-size+1;j<=i;j++)s+=vals[j];return s/size})}
-function periodStamp(date,p){var s=String(date||'').slice(0,10);if(!s)return'';var a=s.split('-');var y=+a[0],m=+a[1],d=+a[2];if(!y||!m||!d)return'';if(p==='month')return a[0]+'-'+a[1];var day=new Date(y,m-1,d);var sh=(day.getDay()+6)%7;day.setDate(day.getDate()-sh);return day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0')}
-function aggregate(candles,p){if(p==='day')return candles;var out=[],idx={};candles.forEach(function(c){var k=periodStamp(c.date,p);if(!k)return;var g=idx[k];if(!g){g={date:c.date,open:c.open,close:c.close,high:c.high,low:c.low,chg:null,chgPct:null};idx[k]=g;out.push(g);return}g.date=c.date;g.close=c.close;g.high=Math.max(g.high,c.high);g.low=Math.min(g.low,c.low)});out.forEach(function(g){g.chg=g.close-g.open;g.chgPct=g.open?((g.close-g.open)/g.open)*100:null});return out}
-function fromValues(values,dates){var out=[];for(var i=0;i<values.length;i++){var open=i>0?values[i-1]:values[i];out.push({date:dates&&dates[i]?fmtDate(dates[i]):'',open:open,close:values[i],high:Math.max(open,values[i]),low:Math.min(open,values[i]),chg:values[i]-open,chgPct:open?((values[i]-open)/open)*100:null})}return out}
-
-function loadCache(){try{return JSON.parse(localStorage.getItem(CACHE))||[]}catch(e){return[]}}
-function upsertToday(price){var list=loadCache(),today=new Date().toISOString().slice(0,10),hit=null;list.forEach(function(x){if(x.date===today)hit=x});if(hit)hit.price=price;else list.push({date:today,price});list.sort(function(a,b){return a.date<b.date?-1:1});while(list.length>200)list.shift();try{localStorage.setItem(CACHE,JSON.stringify(list))}catch(e){}return list}
-function seeded(anchor){var seed=Math.floor(anchor),vals=[],dates=[],p=anchor*0.92;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}var cur=new Date();cur.setDate(cur.getDate()-80);for(var i=0;i<80;i++){cur.setDate(cur.getDate()+1);if(cur.getDay()!==0&&cur.getDay()!==6){p=p*(1+(rnd()-0.46)*0.012);vals.push(p);dates.push(cur.toISOString().slice(0,10))}}var sc=anchor/vals[vals.length-1];return{dates:dates,values:vals.map(function(v){return v*sc})}}
-function buildSeries(price){var cache=upsertToday(price);if(cache.length>=10)return{dates:cache.map(function(c){return c.date}),values:cache.map(function(c){return c.price}),real:true};var sim=seeded(price);return{dates:sim.dates,values:sim.values,real:false}}
-
-var PERIODS=[['trend','走势'],['day','日K'],['week','周K'],['month','月K']];
-function renderToolbar(){var t=$('toolbar');t.innerHTML='';PERIODS.forEach(function(p){var b=document.createElement('button');b.textContent=p[1];if(p[0]===period)b.className='on';b.onclick=function(){period=p[0];renderToolbar();render()};t.appendChild(b)})}
-
-function render(){
-    if(!dayCandles.length){$('chart').innerHTML='<div class="note">等待行情数据…</div>';return}
-    if(period==='trend'){renderTrend();return}
-    var candles=aggregate(dayCandles,period);
-    var W=720,H=292,padX=12,padR=52,padT=16,padB=248;
-    var max=-Infinity,min=Infinity,i;
-    for(i=0;i<candles.length;i++){if(candles[i].high>max)max=candles[i].high;if(candles[i].low<min)min=candles[i].low}
-    var span=max-min||Math.abs(max)*0.02||1;
-    var stepX=(W-padX-padR)/candles.length;
-    function x(idx){return padX+stepX*(idx+0.5)}
-    function y(v){return padT+(padB-padT)*(1-(v-min)/span)}
-    var bodyW=Math.max(1.5,Math.min(stepX*0.62,22));
-    var s='';
-    s+='<line x1="'+padX+'" y1="'+padB+'" x2="'+(W-padR)+'" y2="'+padB+'" stroke="rgba(23,43,41,.12)"/>';
-    s+='<line x1="'+padX+'" y1="'+padT+'" x2="'+(W-padR)+'" y2="'+padT+'" stroke="rgba(23,43,41,.07)" stroke-dasharray="4 6"/>';
-    s+='<line x1="'+padX+'" y1="'+((padT+padB)/2)+'" x2="'+(W-padR)+'" y2="'+((padT+padB)/2)+'" stroke="rgba(23,43,41,.07)" stroke-dasharray="4 6"/>';
-    for(i=0;i<candles.length;i++){var c=candles[i],up=c.close>=c.open,col=up?'#d0342c':'#1f8a5f';
-        var top=y(Math.max(c.open,c.close)),bot=y(Math.min(c.open,c.close));
-        s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+y(c.high)+'" y2="'+y(c.low)+'" stroke="'+col+'" stroke-width="1"/>';
-        s+='<rect x="'+(x(i)-bodyW/2)+'" y="'+top+'" width="'+bodyW+'" height="'+Math.max(1,bot-top)+'" fill="'+col+'" stroke="'+col+'"/>';
-    }
-    var closes=candles.map(function(c){return c.close});
-    MA_DEFS.forEach(function(m){var av=movingAvg(closes,m.w),d='',started=false;
-        for(var k=0;k<av.length;k++){if(!isNum(av[k]))continue;d+=(started?'L':'M')+x(k).toFixed(1)+','+y(av[k]).toFixed(1);started=true}
-        if(d)s+='<path d="'+d+'" fill="none" stroke="'+m.color+'" stroke-width="1.2" stroke-linejoin="round"/>';
-    });
-    s+='<text x="'+(W-padR+5)+'" y="'+(padT+8)+'" font-size="10" fill="#5b6f6c">'+fmt(max,0)+'</text>';
-    s+='<text x="'+(W-padR+5)+'" y="'+((padT+padB)/2+4)+'" font-size="10" fill="#5b6f6c">'+fmt((max+min)/2,0)+'</text>';
-    s+='<text x="'+(W-padR+5)+'" y="'+(padB-2)+'" font-size="10" fill="#5b6f6c">'+fmt(min,0)+'</text>';
-    s+='<text x="'+padX+'" y="'+(H-6)+'" font-size="10" fill="#5b6f6c">'+(candles[0].date||'')+'</text>';
-    s+='<text x="'+(W-padR)+'" y="'+(H-6)+'" font-size="10" fill="#5b6f6c" text-anchor="end">'+(candles[candles.length-1].date||'')+'</text>';
-    s+='<g id="cross"></g>';
-    var corner='<span>蜡烛=开~收 · 影线=高~低</span>';
-    MA_DEFS.forEach(function(m){var av=movingAvg(closes,m.w),last=null;for(var k=av.length-1;k>=0;k--){if(isNum(av[k])){last=av[k];break}}corner+='<span><i class="steel-legend" style="border-top-color:'+m.color+'"></i>'+m.label+'<b style="color:'+m.color+'">'+fmt(last,0)+'</b></span>'});
-    $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="黄金价格K线图">'+s+'</svg><div class="steel-kline-corner">'+corner+'</div>';
-    bindHover($('chart').querySelector('svg'),candles,x,y,W,H,padT,padB);
-}
-
-function renderTrend(){
-    var candles=dayCandles,W=720,H=260,padX=12,padR=52,padT=14,padB=228;
-    var max=-Infinity,min=Infinity;
-    candles.forEach(function(c){if(c.close>max)max=c.close;if(c.close<min)min=c.close});
-    var span=max-min||1,stepX=(W-padX-padR)/candles.length;
-    function x(i){return padX+stepX*(i+0.5)}
-    function y(v){return padT+(padB-padT)*(1-(v-min)/span)}
-    var d='',area='';
-    candles.forEach(function(c,i){d+=(i?'L':'M')+x(i).toFixed(1)+','+y(c.close).toFixed(1)});
-    area=d+' L'+x(candles.length-1).toFixed(1)+','+padB+' L'+x(0).toFixed(1)+','+padB+' Z';
-    var s='<line x1="'+padX+'" y1="'+padB+'" x2="'+(W-padR)+'" y2="'+padB+'" stroke="rgba(23,43,41,.12)"/>';
-    s+='<path d="'+area+'" fill="rgba(184,134,11,0.08)"/>';
-    s+='<path d="'+d+'" fill="none" stroke="#b8860b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
-    s+='<text x="'+(W-padR+5)+'" y="'+(padT+8)+'" font-size="10" fill="#5b6f6c">'+fmt(max,0)+'</text>';
-    s+='<text x="'+(W-padR+5)+'" y="'+(padB-2)+'" font-size="10" fill="#5b6f6c">'+fmt(min,0)+'</text>';
-    s+='<g id="cross"></g>';
-    $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="黄金价格走势">'+s+'</svg><div class="steel-kline-corner"><span>走势=每日收盘连线</span></div>';
-    bindHover($('chart').querySelector('svg'),candles,x,y,W,H,padT,padB);
-}
-
-function bindHover(svg,candles,x,y,W,H,padT,padB){
-    var old=document.querySelector('.steel-chart-tip');if(old)old.remove();
-    function locate(clientX){var b=svg.getBoundingClientRect();if(!b.width)return null;var px=((clientX-b.left)/b.width)*W;var stepX=(px-12)/((W-12-52)/candles.length);var i=Math.floor(stepX);return isNum(i)?Math.min(candles.length-1,Math.max(0,i)):null}
-    function move(cx){var i=locate(cx);if(i===null)return;var c=candles[i],hx=x(i),hy=y(c.close);
-        var g=svg.querySelector('#cross');
-        g.innerHTML='<line x1="'+hx+'" y1="'+padT+'" x2="'+hx+'" y2="'+padB+'" stroke="rgba(23,43,41,.35)" stroke-dasharray="4 4"/><line x1="12" y1="'+hy+'" x2="'+(W-52)+'" y2="'+hy+'" stroke="rgba(23,43,41,.35)" stroke-dasharray="4 4"/><circle cx="'+hx+'" cy="'+hy+'" r="3.6" fill="#fff" stroke="#b8860b" stroke-width="2"/>';
-        var cls='steel-chart-tip'+(hx<W*0.18?' is-left':hx>W*0.82?' is-right':'');
-        var tone=c.chg>0?'up':c.chg<0?'down':'flat';
-        var tip=document.querySelector('.steel-chart-tip');
-        if(!tip){tip=document.createElement('div');$('chart').appendChild(tip)}
-        tip.className=cls;
-        tip.style.left=(hx/W*100)+'%';tip.style.top=(hy/H*100)+'%';
-        tip.innerHTML='<div class="steel-chart-tip-date">'+(c.date||'第'+(i+1)+'期')+'</div><div class="steel-chart-tip-row">开 <b>'+fmt(c.open,0)+'</b> 收 <b>'+fmt(c.close,0)+'</b></div><div class="steel-chart-tip-row">高 <b>'+fmt(c.high,0)+'</b> 低 <b>'+fmt(c.low,0)+'</b></div><div class="steel-chart-tip-row '+tone+'">涨跌 <b>'+fmt(c.chg,0)+'</b></div>';
-    }
-    svg.addEventListener('mousemove',function(e){move(e.clientX)});
-    svg.addEventListener('mouseleave',function(){var g=svg.querySelector('#cross');if(g)g.innerHTML='';var t=document.querySelector('.steel-chart-tip');if(t)t.remove()});
-    svg.addEventListener('touchmove',function(e){if(e.touches[0])move(e.touches[0].clientX)},{passive:true});
-}
-
-function boot(){
-    Promise.all([
-        fetch('https://api.gold-api.com/price/XAU').then(function(r){return r.json()}),
-        fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}),
-    ]).then(function(a){
-        var usd=a[0].price, fx=a[1].rates.CNY, cnyG=usd*fx/GRAM;
-        $('usd-oz').textContent=fmt(usd,2);
-        $('fx').textContent=fx.toFixed(4);
-        $('cny-g').textContent=fmt(cnyG,2);
-        $('status').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN')+'（每次打开页面自动刷新）';
-        var series=buildSeries(usd);
-        dayCandles=fromValues(series.values,series.dates);
-        var prev=series.values[series.values.length-2], chg=usd-prev;
-        $('chg').innerHTML='<span class="'+(chg>=0?'up':'down')+'">'+fmt(chg,2)+'（'+(chg>=0?'+':'')+((chg/prev)*100).toFixed(2)+'%）较上一交易日</span>';
-        $('trend-note').textContent=series.real
-            ?'K线全部来自本浏览器逐日缓存的真实报价，打开页面即自动累积。'
-            :'近期走势为基于实时金价的推算参考；页面每天会把你打开时的真实报价存入浏览器，累积约两周后即为真实K线。';
-        renderToolbar();render();
-    }).catch(function(e){
-        $('status').textContent='行情接口暂不可达：'+e.message+'（正文口径说明仍可阅读）';
-        $('chart').innerHTML='<div class="note">行情接口暂不可达，请稍后刷新重试。</div>';
-    });
-}
-boot();
-})();
-</script>
+<script src="gold-chart.js" defer></script>
 </body>
 </html>

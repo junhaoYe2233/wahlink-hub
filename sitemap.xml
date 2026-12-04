@@ -1,8 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/gold-price.html</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/stainless-steel-kline-tool.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://junhaoYe2233.github.io/wahlink-hub/index-en.html"/>
+    <changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/index-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://junhaoYe2233.github.io/wahlink-hub/"/>
+    <changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/gold-price.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price-en.html"/>
+    <changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/gold-price-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price.html"/>
+    <changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/stainless-steel-kline-tool.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://junhaoYe2233.github.io/wahlink-hub/steel-kline-en.html"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/steel-kline-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://junhaoYe2233.github.io/wahlink-hub/stainless-steel-kline-tool.html"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/web-content-collector-extension.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://junhaoYe2233.github.io/wahlink-hub/collector-en.html"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/collector-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://junhaoYe2233.github.io/wahlink-hub/web-content-collector-extension.html"/>
+    <changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://junhaoYe2233.github.io/wahlink-hub/manufacturing-collaboration-platform.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://junhaoYe2233.github.io/wahlink-hub/web-content-collector-extension.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

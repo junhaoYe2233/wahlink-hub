@@ -4,51 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WAHLINK 产业数据工具与开源项目 | 华链云</title>
-<meta name="description" content="华链云 WAHLINK 开源阵地：零依赖 React K线组件 steel-kline-react、浏览器内容采集插件 Wahlink Collector，以及不锈钢现货行情、产业协同平台选型、网页采集方案等实践文章。">
+<meta name="description" content="华链云 WAHLINK 开源阵地：零依赖 React K线组件 steel-kline-react、浏览器内容采集插件 Wahlink Collector、实时金价K线查询工具，以及不锈钢行情、产业协同平台选型、网页采集方案等实践文章。">
 <link rel="canonical" href="https://junhaoYe2233.github.io/wahlink-hub/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WAHLINK 产业数据工具与开源项目">
-<meta property="og:description" content="K线组件、采集插件开源项目与产业数字化实践文章，来自华链云 WAHLINK。">
+<meta property="og:description" content="K线组件、采集插件、实时金价工具与产业数字化实践文章，来自华链云 WAHLINK。">
 <meta property="og:url" content="https://junhaoYe2233.github.io/wahlink-hub/">
-<style>
-:root{--ink:#172b29;--sub:#5b6f6c;--line:rgba(23,43,41,.12);--accent:#c8641f;--card:#fff;--bg:#f6f8f7}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
-.wrap{max-width:960px;margin:0 auto;padding:40px 20px 60px}
-header{margin-bottom:32px}
-h1{font-size:30px;letter-spacing:.5px}
-h1 em{color:var(--accent);font-style:normal}
-.lead{color:var(--sub);font-size:15px;margin-top:8px;max-width:640px}
-h2{font-size:20px;margin:36px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.card h3{font-size:16px;margin-bottom:6px}
-.card p{font-size:13px;color:var(--sub)}
-.tag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:0 8px;margin-bottom:10px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.btn{display:inline-block;margin-top:12px;padding:7px 18px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px}
-.btn:hover{opacity:.9;text-decoration:none}
-.posts li{margin:10px 0;font-size:15px}
-.posts span{color:var(--sub);font-size:13px;display:block}
-footer{margin-top:48px;padding-top:20px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>WAHLINK <em>开源与产业数据实践</em></h1>
-<p class="lead">华链云 WAHLINK 是产业数智化深度赋能和协同共创服务平台，提供云工厂、云物流、云零售、云企服与钢铁现货行情等能力。本站点汇集我们的开源项目与工具实践文章。</p>
+<nav class="topnav">
+<a class="brand" href="index.html">WAHLINK <em>HUB</em></a>
+<span class="spacer"></span>
+<a href="gold-price.html">实时金价</a>
+<a href="stainless-steel-kline-tool.html">不锈钢K线</a>
+<a href="manufacturing-collaboration-platform.html">平台选型</a>
+<a href="web-content-collector-extension.html">采集方案</a>
+<a href="index-en.html">EN</a>
+<span class="live">OPEN SOURCE</span>
+</nav>
+
+<header class="hero">
+<div class="orb a"></div><div class="orb b"></div>
+<div class="hero-in">
+<h1>让产业数据<span class="grad">看得见</span><br>把工具<span class="grad">开源出去</span></h1>
+<p class="lead">华链云 WAHLINK 是产业数智化深度赋能和协同共创服务平台，提供云工厂、云物流、云零售、云企服与钢铁现货行情能力。本站汇集我们的开源项目、实用工具与行业实践文章。</p>
+<div class="chips">
+<span class="chip">React · 零依赖</span>
+<span class="chip">Manifest V3</span>
+<span class="chip">纯 SVG 图表</span>
+<span class="chip">MIT 协议</span>
+<span class="chip">实时行情</span>
+</div>
+</div>
 </header>
 
-<h2>开源项目</h2>
+<div class="container">
+<h2 class="sec">实用工具</h2>
+<div class="grid">
+<div class="card">
+<span class="tag">实时更新 · 免费</span>
+<h3>今日金价实时查询</h3>
+<p>国际金价（美元/盎司）与人民币金价（元/克）自动换算，日K/周K/月K 走势 + MA5/10/20 均线 + 十字光标，逐日累积真实报价缓存。</p>
+<a class="btn" href="gold-price.html">打开金价 K 线 →</a>
+</div>
+</div>
+
+<h2 class="sec">开源项目</h2>
 <div class="grid">
 <div class="card">
 <span class="tag">React · 零依赖</span>
 <h3>steel-kline-react</h3>
 <p>纯 SVG 的 K 线（蜡烛图）组件：均线、成交量、十字光标、红涨绿跌，专为大宗商品现货"只有日收盘价"的场景设计了蜡烛推算与周/月聚合工具。</p>
 <a class="btn" href="https://github.com/junhaoYe2233/steel-kline-react">GitHub 仓库</a>
-<p style="margin-top:10px">在线演示见 <a href="stainless-steel-kline-tool.html">不锈钢现货 K 线工具</a> 一文。</p>
+<p style="margin-top:10px">实战页面：<a href="gold-price.html">实时金价</a> · 教程见 <a href="stainless-steel-kline-tool.html">不锈钢 K 线工具</a>。</p>
 </div>
 <div class="card">
 <span class="tag">Chrome · Manifest V3</span>
@@ -59,17 +68,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px dashed var(--line);font-s
 </div>
 </div>
 
-<h2>实用工具</h2>
-<div class="grid">
-<div class="card">
-<span class="tag">实时更新 · 免费</span>
-<h3>今日金价实时查询</h3>
-<p>国际金价（美元/盎司）与人民币金价（元/克）自动换算，日K/周K/月K 走势 + MA 均线，图表由本站开源组件 steel-kline-react 驱动。</p>
-<a class="btn" href="gold-price.html">打开金价 K 线 →</a>
-</div>
-</div>
-
-<h2>实践文章</h2>
+<h2 class="sec">实践文章</h2>
 <ul class="posts">
 <li><a href="gold-price.html">今日金价实时查询 · 黄金走势 K 线</a><span>元/克实时换算与可累积的日频 K 线，开源组件的实战页面。</span></li>
 <li><a href="stainless-steel-kline-tool.html">不锈钢现货行情 K 线工具：实时报价、均线与库存查询</a><span>把每日报价变成能看的蜡烛图——数据来源、口径清洗与开源实现。</span></li>
@@ -77,15 +76,16 @@ footer{margin-top:48px;padding-top:20px;border-top:1px dashed var(--line);font-s
 <li><a href="web-content-collector-extension.html">JS 渲染页面采集不到内容？一个浏览器插件方案</a><span>服务端爬虫的三堵墙：渲染、反爬、合规，以及"用用户自己的浏览器"的思路。</span></li>
 </ul>
 
-<h2>关于华链云</h2>
-<p>想直接体验产品：<a href="https://www.wahlink.com/">华链云 WAHLINK 官网</a> ·
+<h2 class="sec">关于华链云</h2>
+<p style="font-size:14px;color:var(--sub)">想直接体验产品：<a href="https://www.wahlink.com/">华链云 WAHLINK 官网</a> ·
 <a href="https://www.wahlink.com/static/manufacturerList">云工厂企业名录</a> ·
 <a href="https://www.wahlink.com/static/logisticsList">云物流专线</a> ·
 <a href="https://www.wahlink.com/static/retailerList">云零售商圈</a></p>
+</div>
 
-<footer>
+<footer class="hub-footer" style="max-width:1020px;margin:0 auto;padding:20px 24px 40px">
 © 2026 WAHLINK（华链云）· 本站为开源项目文档与行业实践分享，代码以 MIT 协议开源。
 </footer>
-</div>
+<script src="site.js" defer></script>
 </body>
 </html>
