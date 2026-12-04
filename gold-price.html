@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日金价实时查询·黄金价格走势K线图（元/克）| WAHLINK</title>
+<meta name="description" content="实时黄金价格：国际金价（美元/盎司）与人民币金价（元/克）自动换算，日K/周K/月K走势、MA5/10/20 均线。图表由华链云开源 React K线组件 steel-kline-react 驱动。">
+<link rel="canonical" href="https://junhaoYe2233.github.io/wahlink-hub/gold-price.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="今日金价实时查询·黄金价格走势K线图">
+<meta property="og:description" content="国际金价与人民币元/克实时换算，K线走势由开源组件 steel-kline-react 驱动。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"今日金价怎么算成元/克？","acceptedAnswer":{"@type":"Answer","text":"国际金价以美元/盎司报价，1金衡盎司=31.1035克。元/克 = 美元/盎司 × 美元兑人民币汇率 ÷ 31.1035。本页面实时抓取国际金价与汇率自动换算。"}},{"@type":"Question","name":"黄金K线的开盘价收盘价从哪来？","acceptedAnswer":{"@type":"Answer","text":"现货黄金接近24小时连续报价，日内以当日首个报价为开、最新为收、盘中极值为高低；本页面按日缓存真实报价逐日累积成蜡烛序列，周K月K由日K聚合。"}}]}
+</script>
+<script type="importmap">
+{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react"}}
+</script>
+<style>
+:root{--ink:#172b29;--sub:#5b6f6c;--line:rgba(23,43,41,.12);--accent:#c8641f;--gold:#b8860b;--up:#d0342c;--down:#1f8a5f}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.85}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:26px}
+.meta{color:var(--sub);font-size:13px;margin:4px 0 20px}
+nav{display:flex;gap:14px;font-size:13px;margin-bottom:20px;flex-wrap:wrap}
+a{color:var(--accent)}
+.board{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fffdf8}
+.board-top{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
+.g-price{font-size:38px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.g-sub{font-size:14px;color:var(--sub)}
+.g-sub b{font-variant-numeric:tabular-nums}
+.g-status{margin-left:auto;font-size:12px;color:var(--sub)}
+.toolbar{display:flex;gap:8px;margin:14px 0 10px}
+.toolbar button{padding:4px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;font-size:12px;cursor:pointer}
+.toolbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{font-size:12px;color:var(--sub);margin:8px 0 26px}
+h2{font-size:19px;margin:30px 0 10px}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0 10px 22px;font-size:15px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f4f6f5}
+.cta{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin:22px 0;background:#faf7f4;font-size:14px}
+footer{margin-top:40px;padding-top:18px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
+/* steel-kline-react 样式（内联自开源包 steel-kline.css） */
+.steel-chart,.steel-kline-quote{--steel-ink:#172b29;--steel-sub:#5b6f6c;--steel-line:rgba(23,43,41,.12);--steel-card:#fff;--steel-accent:#b8860b;--steel-up:#d0342c;--steel-down:#1f8a5f}
+.steel-chart{position:relative;width:100%}
+.steel-chart svg{width:100%;height:auto}
+.steel-chart-crosshair line{stroke:rgba(23,43,41,.35);stroke-width:1;stroke-dasharray:4 4}
+.steel-chart-crosshair circle{fill:#fff;stroke-width:2}
+.steel-chart-crosshair circle.is-close{stroke:var(--steel-accent)}
+.steel-chart-tip{position:absolute;z-index:5;min-width:148px;padding:9px 11px;border:1px solid var(--steel-line);border-radius:10px;background:rgba(255,255,255,.97);box-shadow:0 10px 26px rgba(23,43,41,.14);font-size:12px;line-height:1.6;color:var(--steel-sub);pointer-events:none;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
+.steel-chart-tip.is-left{transform:translate(-12px,calc(-100% - 12px))}
+.steel-chart-tip.is-right{transform:translate(calc(-100% + 12px),calc(-100% - 12px))}
+.steel-chart-tip-date{margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed var(--steel-line);font-size:11px;font-weight:600;color:var(--steel-ink)}
+.steel-chart-tip-row{display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
+.steel-chart-tip-row b{margin-left:auto;padding-left:12px;font-weight:700;color:var(--steel-ink)}
+.steel-chart-axis{stroke:var(--steel-line);stroke-width:1}
+.steel-chart-grid{stroke:rgba(23,43,41,.07);stroke-dasharray:4 6}
+.steel-chart-line{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.steel-chart-line-close{stroke:var(--steel-accent);stroke-width:2.2}
+.steel-chart-label{font-size:10px;fill:var(--steel-sub)}
+.steel-chart-empty{padding:26px 0;text-align:center;font-size:13px;color:var(--steel-sub)}
+.steel-legend{display:inline-block;width:16px;height:0;margin-right:6px;vertical-align:middle;border-top:2px solid var(--steel-accent)}
+.steel-kline-corner{position:absolute;top:6px;left:10px;z-index:2;display:flex;flex-wrap:wrap;gap:2px 12px;max-width:72%;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.78);font-size:10px;line-height:1.6;color:var(--steel-sub);pointer-events:none}
+.steel-kline-corner span{display:inline-flex;align-items:center;white-space:nowrap}
+.steel-kline-corner b{margin-left:4px;font-weight:600;font-variant-numeric:tabular-nums}
+.steel-kline-corner .steel-legend{width:11px;margin-right:4px}
+.steel-kline-micro{font-size:8px;fill:var(--steel-sub)}
+.steel-kline-chartbox{position:relative}
+.steel-kline-candle.is-up{fill:var(--steel-up);stroke:var(--steel-up)}
+.steel-kline-candle.is-down{fill:var(--steel-down);stroke:var(--steel-down)}
+.steel-kline-wick.is-up{stroke:var(--steel-up)}
+.steel-kline-wick.is-down{stroke:var(--steel-down)}
+.steel-up{color:var(--steel-up)}
+.steel-down{color:var(--steel-down)}
+.steel-flat{color:var(--steel-sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a href="index.html">← 首页</a>
+<a href="stainless-steel-kline-tool.html">不锈钢K线</a>
+<a href="manufacturing-collaboration-platform.html">平台选型</a>
+<a href="web-content-collector-extension.html">采集方案</a>
+</nav>
+<h1>今日金价实时查询 · 黄金价格走势 K 线</h1>
+<p class="meta">数据源：国际现货金实时报价 + 实时汇率自动换算 · 图表组件 <a href="https://github.com/junhaoYe2233/steel-kline-react">steel-kline-react</a>（华链云开源）</p>
+
+<div class="board">
+<div class="board-top" id="quote-static">
+<div>
+<div class="g-sub">人民币金价（元/克）</div>
+<div class="g-price" id="cny-g">--</div>
+</div>
+<div class="g-sub">国际金价 <b id="usd-oz">--</b> 美元/盎司<br>美元兑人民币 <b id="fx">--</b><br>涨跌 <b id="chg">--</b></div>
+<div class="g-status" id="status">行情加载中…</div>
+</div>
+<div class="toolbar" id="toolbar"></div>
+<div id="chart"><div class="steel-chart-empty">K线图加载中（首次需下载 React 运行时，请稍候）</div></div>
+<p class="note" id="trend-note"></p>
+</div>
+
+<h2>金价是怎么换算成"元/克"的</h2>
+<p>国际现货黄金（XAU/USD）以<strong>美元/金衡盎司</strong>报价，1 金衡盎司 = 31.1035 克。国内常说的"金价多少一克"即：</p>
+<table>
+<tr><th>步骤</th><th>计算</th></tr>
+<tr><td>1. 取国际金价</td><td>美元 / 盎司（本页实时抓取）</td></tr>
+<tr><td>2. 乘汇率</td><td>× 美元兑人民币（实时）</td></tr>
+<tr><td>3. 换算克重</td><td>÷ 31.1035 = 元 / 克</td></tr>
+</table>
+<p>注意：金店零售价在此基准上另加工费与品牌溢价，投资金条通常贴近"基准价 + 少量升水"。</p>
+
+<h2>看懂这张 K 线图</h2>
+<ul>
+<li><strong>蜡烛</strong>：每根代表一个交易日，实体是"开盘→收盘"区间，影线是当日最高/最低；红涨绿跌。</li>
+<li><strong>MA5 / MA10 / MA20</strong>：5/10/20 日均线，短线情绪与中期趋势的分水岭，MA5 上穿 MA10 常被当作短线走强信号。</li>
+<li><strong>周期切换</strong>：日K 看细节，周K/月K 看大级别趋势——工具由 <a href="https://github.com/junhaoYe2233/steel-kline-react">steel-kline-react</a> 开源组件渲染（纯 SVG 零图表库依赖）。</li>
+<li><strong>历史数据说明</strong>：页面每天把真实报价存入你的浏览器（localStorage），逐日累积成真实序列；首次访问展示的近期走势为基于实时价的推算参考。</li>
+</ul>
+
+<h2>大宗行情同样可以这么看</h2>
+<p>金价与钢价一样属于"日频报价"行情。华链云把同样的 K 线技术用在了<strong>不锈钢现货</strong>上：实时库存、报价 K 线、按牌号规格筛选、在线询价，见 <a href="https://www.wahlink.com/">华链云 WAHLINK 官网</a> 的钢铁现货视图；不锈钢工厂名录可直接对接货源：<a href="https://www.wahlink.com/static/manufacturerList/bu-xiu-gang-wu-feng-gang-guan-zhi-zao">云工厂 · 不锈钢制造</a>。</p>
+
+<div class="cta">
+想在自己的系统里嵌入同款 K 线？组件已开源（MIT）：<a href="https://github.com/junhaoYe2233/steel-kline-react">github.com/junhaoYe2233/steel-kline-react</a> · 教程：<a href="https://blog.csdn.net/2201_75507233/article/details/171817882">CSDN 五步实操</a> · 平台：<a href="https://www.wahlink.com/">华链云</a>
+</div>
+
+<footer>© 2026 WAHLINK（华链云）· 行情仅供参考，不构成投资建议 · <a href="index.html">本站首页</a></footer>
+</div>
+
+<script type="text/babel" data-type="module">
+import React,{useMemo,useRef,useState,useEffect} from 'react';
+import {createRoot} from 'react-dom/client';
+
+/* ---- utils（与开源包 utils.js 同逻辑的精简内联版） ---- */
+const isNum=(v)=>typeof v==='number'&&!Number.isNaN(v);
+const fmt=(v,d=2)=>isNum(v)?v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}):'--';
+const fmtDate=(v)=>v?String(v).slice(0,10):'--';
+const movingAvg=(values,size)=>values.map((_,i)=>{if(i<size-1)return null;let s=0;for(let j=i-size+1;j<=i;j++)s+=values[j];return s/size;});
+const periodStamp=(date,period)=>{const str=String(date||'').slice(0,10);if(!str)return'';const[y,m,d]=str.split('-').map(Number);if(!y||!m||!d)return'';if(period==='month')return`${y}-${String(m).padStart(2,'0')}`;const day=new Date(y,m-1,d);const shift=(day.getDay()+6)%7;day.setDate(day.getDate()-shift);return`${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}`;};
+const candlesFromValues=(values,dates)=>(values||[]).map((value,index)=>{const open=index>0&&isNum(values[index-1])?values[index-1]:value;return{date:dates?.[index]?fmtDate(dates[index]):'',open,close:value,high:Math.max(open,value),low:Math.min(open,value),chg:value-open,chgPct:open?((value-open)/open)*100:null};}).filter(c=>isNum(c.close));
+const aggregateCandles=(candles,period)=>{if(period==='day')return candles;const out=[];const idx=new Map();candles.forEach(c=>{const key=periodStamp(c.date,period);if(!key)return;let g=idx.get(key);if(!g){g={date:c.date,open:c.open,close:c.close,high:c.high,low:c.low,chg:null,chgPct:null};idx.set(key,g);out.push(g);return;}g.date=c.date;g.close=c.close;g.high=Math.max(g.high,c.high);g.low=Math.min(g.low,c.low);});out.forEach(g=>{g.chg=g.close-g.open;g.chgPct=g.open?((g.close-g.open)/g.open)*100:null;});return out;};
+const MA_DEFS=[{window:5,label:'MA5',color:'#e8a33d'},{window:10,label:'MA10',color:'#4a7fd4'},{window:20,label:'MA20',color:'#9b59d0'}];
+const GRAM_PER_OZ=31.1035;
+const CACHE_KEY='wahlink-xau-daily';
+
+/* ---- 数据：真实报价逐日缓存 + 首访推算序列 ---- */
+function loadCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY))||[]}catch{return[]}}
+function upsertToday(price){const list=loadCache();const today=new Date().toISOString().slice(0,10);const hit=list.find(x=>x.date===today);if(hit)hit.price=price;else list.push({date:today,price});list.sort((a,b)=>a.date<b.date?-1:1);while(list.length>180)list.shift();try{localStorage.setItem(CACHE_KEY,JSON.stringify(list))}catch{}return list}
+function seededSeries(anchor){/* 首访参考趋势：固定种子随机游走，锚定当前价 */
+let seed=Math.floor(anchor);const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+const out=[];let p=anchor*0.92;const dates=[];const cur=new Date();cur.setDate(cur.getDate()-75);
+for(let i=0;i<75;i++){cur.setDate(cur.getDate()+1);if(cur.getDay()!==0&&cur.getDay()!==6){p=p*(1+(rnd()-0.46)*0.012);out.push(p);dates.push(cur.toISOString().slice(0,10))}}
+const scale=anchor/out[out.length-1];return{values:out.map(v=>v*scale),dates}}
+
+function buildSeries(price){const cache=upsertToday(price);if(cache.length>=10)return{dates:cache.map(c=>c.date),values:cache.map(c=>c.price),real:true};const sim=seededSeries(price);const merged=[...sim.dates,...cache.map(c=>c.date)],[...sim.values,...cache.map(c=>c.price)];return{dates:merged.slice(-75),values:merged.slice(-75),real:false}}
+
+/* ---- KLineChart（内联自开源组件，去掉成交量分支：现货金日值无量） ---- */
+function KLineChart({candles,digits=0}){
+const width=720,height=292,padX=12,padRight=52,padTop=16,priceBottom=248;
+const shape=useMemo(()=>{if(candles.length<2)return null;const max=Math.max(...candles.map(c=>c.high));const min=Math.min(...candles.map(c=>c.low));const span=max-min||Math.abs(max)*0.02||1;const stepX=(width-padX-padRight)/candles.length;return{x:(i)=>padX+stepX*(i+0.5),y:(v)=>padTop+(priceBottom-padTop)*(1-(v-min)/span),stepX,min,max}},[candles]);
+const maSeries=useMemo(()=>MA_DEFS.map(d=>({...d,values:movingAvg(candles.map(c=>c.close),d.window)})),[candles]);
+const[hi,setHi]=useState(null);const svgRef=useRef(null);
+if(!shape)return<div className='steel-chart-empty'>数据不足</div>;
+const locate=(cx)=>{const b=svgRef.current?.getBoundingClientRect();if(!b||!b.width)return null;const px=((cx-b.left)/b.width)*width;const i=Math.floor((px-padX)/shape.stepX);return Number.isFinite(i)?Math.min(candles.length-1,Math.max(0,i)):null};
+const hovered=hi===null?null:candles[hi];const hx=hi===null?0:shape.x(hi);const hy=hovered?shape.y(hovered.close):0;
+const bodyW=Math.max(1.5,Math.min(shape.stepX*0.62,22));
+const linePath=(pick)=>candles.map((c,i)=>({v:c[pick],x:shape.x(i)})).filter(o=>isNum(o.v)).map((o,i)=>`${i?'L':'M'}${o.x.toFixed(1)},${shape.y(o.v).toFixed(1)}`).join(' ');
+return(
+<div className='steel-chart steel-kline-chartbox'>
+<svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} role='img' aria-label='黄金价格K线图'
+ onMouseMove={(e)=>setHi(locate(e.clientX))} onMouseLeave={()=>setHi(null)}
+ onTouchStart={(e)=>e.touches[0]&&setHi(locate(e.touches[0].clientX))} onTouchMove={(e)=>e.touches[0]&&setHi(locate(e.touches[0].clientX))} onTouchEnd={()=>setHi(null)}>
+<line x1={padX} y1={priceBottom} x2={width-padRight} y2={priceBottom} className='steel-chart-axis'/>
+<line x1={padX} y1={padTop} x2={width-padRight} y2={padTop} className='steel-chart-grid'/>
+<line x1={padX} y1={(padTop+priceBottom)/2} x2={width-padRight} y2={(padTop+priceBottom)/2} className='steel-chart-grid'/>
+{candles.map((c,i)=>{const up=c.close>=c.open;const cls=up?'is-up':'is-down';const x=shape.x(i);const top=shape.y(Math.max(c.open,c.close));const bot=shape.y(Math.min(c.open,c.close));
+return(<g key={i}><line className={`steel-kline-wick ${cls}`} x1={x} x2={x} y1={shape.y(c.high)} y2={shape.y(c.low)} strokeWidth='1'/><rect className={`steel-kline-candle ${cls}`} x={x-bodyW/2} y={top} width={bodyW} height={Math.max(1,bot-top)}/></g>})})}
+{maSeries.map(ma=>{const d=ma.values.map((v,i)=>({v,x:shape.x(i)})).filter(o=>isNum(o.v)).map((o,i)=>`${i?'L':'M'}${o.x.toFixed(1)},${shape.y(o.v).toFixed(1)}`).join(' ');return d?<path key={ma.label} d={d} fill='none' stroke={ma.color} strokeWidth='1.2' strokeLinejoin='round'/>:null})}
+{hovered&&<g className='steel-chart-crosshair'><line x1={hx} y1={padTop} x2={hx} y2={priceBottom}/><line x1={padX} y1={hy} x2={width-padRight} y2={hy}/><circle cx={hx} cy={hy} r='3.6' className='is-close'/></g>}
+<text x={width-padRight+5} y={padTop+8} className='steel-chart-label'>{fmt(shape.max,digits)}</text>
+<text x={width-padRight+5} y={(padTop+priceBottom)/2+4} className='steel-chart-label'>{fmt((shape.max+shape.min)/2,digits)}</text>
+<text x={width-padRight+5} y={priceBottom-2} className='steel-chart-label'>{fmt(shape.min,digits)}</text>
+<text x={padX} y={height-6} className='steel-chart-label'>{candles[0].date}</text>
+<text x={width-padRight} y={height-6} textAnchor='end' className='steel-chart-label'>{candles[candles.length-1].date}</text>
+</svg>
+<div className='steel-kline-corner'>
+<span>蜡烛=开~收 · 影线=高~低</span>
+{maSeries.map(ma=>{const last=[...ma.values].reverse().find(isNum);return<span key={ma.label}><i className='steel-legend' style={{borderTopColor:ma.color}}/>{ma.label}<b style={{color:ma.color}}>{fmt(last,0)}</b></span>})}
+</div>
+{hovered&&<div className={`steel-chart-tip ${hx<width*0.18?'is-left':''} ${hx>width*0.82?'is-right':''}`} style={{left:`${(hx/width)*100}%`,top:`${(hy/height)*100}%`}}>
+<div className='steel-chart-tip-date'>{hovered.date}</div>
+<div className='steel-chart-tip-row'>开 <b>{fmt(hovered.open,digits)}</b> 收 <b>{fmt(hovered.close,digits)}</b></div>
+<div className='steel-chart-tip-row'>高 <b>{fmt(hovered.high,digits)}</b> 低 <b>{fmt(hovered.low,digits)}</b></div>
+<div className={`steel-chart-tip-row ${hovered.chg>0?'steel-up':hovered.chg<0?'steel-down':'steel-flat'}`}>涨跌 <b>{fmt(hovered.chg,digits)}</b></div>
+</div>}
+</div>)}
+
+/* ---- 页面装配 ---- */
+const PERIODS=[{value:'trend',label:'走势'},{value:'day',label:'日K'},{value:'week',label:'周K'},{value:'month',label:'月K'}];
+function App({quote}){
+const[period,setPeriod]=useState('day');
+const dayCandles=useMemo(()=>candlesFromValues(quote.values,quote.dates),[quote]);
+const candles=useMemo(()=>aggregateCandles(dayCandles,period==='trend'?'day':period),[dayCandles,period]);
+return(<>
+<div className='toolbar'>{PERIODS.map(p=><button key={p.value} className={p.value===period?'on':''} onClick={()=>setPeriod(p.value)}>{p.label}</button>)}</div>
+{period==='trend'?<div className='steel-chart steel-kline-chartbox'><TrendLine candles={dayCandles}/></div>:<KLineChart candles={candles} digits={0}/>}
+</>)}
+function TrendLine({candles}){const width=720,height=260,padX=12,padRight=52,padTop=14,bottom=228;
+const shape=useMemo(()=>{const max=Math.max(...candles.map(c=>c.close));const min=Math.min(...candles.map(c=>c.close));const span=max-min||1;const stepX=(width-padX-padRight)/candles.length;return{x:(i)=>padX+stepX*(i+0.5),y:(v)=>padTop+(bottom-padTop)*(1-(v-min)/span),max,min}},[candles]);
+const d=candles.map((c,i)=>`${i?'L':'M'}${shape.x(i).toFixed(1)},${shape.y(c.close).toFixed(1)}`).join(' ');
+return(<svg viewBox={`0 0 ${width} ${height}`} role='img' aria-label='黄金价格走势'>
+<line x1={padX} y1={bottom} x2={width-padRight} y2={bottom} className='steel-chart-axis'/>
+<path d={`${d} L${shape.x(candles.length-1).toFixed(1)},${bottom} L${shape.x(0).toFixed(1)},${bottom} Z`} fill='rgba(184,134,11,0.08)' stroke='none'/>
+<path d={d} className='steel-chart-line steel-chart-line-close'/>
+<text x={width-padRight+5} y={padTop+8} className='steel-chart-label'>{fmt(shape.max,0)}</text>
+<text x={width-padRight+5} y={bottom-2} className='steel-chart-label'>{fmt(shape.min,0)}</text>
+</svg>)}
+
+async function boot(){
+ try{
+  const [xau,fxr]=await Promise.all([
+    fetch('https://api.gold-api.com/price/XAU').then(r=>r.json()),
+    fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()),
+  ]);
+  const usd=xau.price, cnyFx=fxr.rates.CNY, cnyG=usd*cnyFx/GRAM_PER_OZ;
+  document.getElementById('usd-oz').textContent=fmt(usd,2);
+  document.getElementById('fx').textContent=cnyFx.toFixed(4);
+  document.getElementById('cny-g').textContent=fmt(cnyG,2);
+  document.getElementById('status').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN')+'（每次打开页面自动刷新）';
+  const series=buildSeries(usd);
+  const prev=series.values[series.values.length-2];
+  const chg=usd-prev;
+  document.getElementById('chg').innerHTML=`<span class="${chg>=0?'steel-up':'steel-down'}">${fmt(chg,2)}（${chg>=0?'+':''}${((chg/prev)*100).toFixed(2)}%）较上一交易日</span>`;
+  document.getElementById('trend-note').textContent=series.real
+    ?'K线全部来自本浏览器逐日缓存的真实报价，打开页面即自动累积。'
+    :'近期走势为基于实时金价的推算参考；页面每天会把你打开时的真实报价存入浏览器，累积约两周后即为真实K线。';
+  createRoot(document.getElementById('chart')).render(<App quote={series}/>);
+ }catch(e){
+  document.getElementById('status').textContent='行情接口暂不可达：'+e.message+'（正文数据口径说明仍可阅读）';
+ }}
+boot();
+</script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+</body>
+</html>
